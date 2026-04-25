@@ -3,123 +3,197 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Check Eligibility</title>
+<title>Assistance Eligibility Check</title>
 
 <style>
+*{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  background:#F6F8FB;
-  color:#111;
+  background:#F5F8FC;
+  color:#111827;
 }
 
 .wrapper{
-  max-width:420px;
-  margin:auto;
-  padding:18px;
+  max-width:430px;
+  margin:0 auto;
+  padding:16px;
 }
 
-.hero{
-  background:white;
-  padding:26px 20px;
-  border-radius:20px;
+.card{
+  background:#fff;
+  border-radius:22px;
+  padding:24px 18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.07);
   text-align:center;
-  box-shadow:0 10px 25px rgba(0,0,0,0.06);
 }
 
 h1{
-  font-size:28px;
-  margin:0 0 10px;
-  line-height:1.1;
+  font-size:30px;
+  line-height:1.08;
+  margin:0 0 12px;
+  letter-spacing:-.6px;
 }
 
-.highlight{color:#22B66E;}
+.green{color:#22B66E}
 
 .sub{
   font-size:15px;
-  color:#666;
+  color:#667085;
+  line-height:1.45;
   margin-bottom:18px;
 }
 
 .cta{
   display:block;
+  width:100%;
   background:#22B66E;
   color:white;
   text-decoration:none;
-  padding:16px;
-  border-radius:14px;
-  font-weight:800;
-  margin-top:10px;
+  padding:17px;
+  border-radius:15px;
+  font-weight:900;
+  font-size:17px;
+  box-shadow:0 12px 25px rgba(34,182,110,.28);
+  margin:14px 0 10px;
 }
 
 .trust{
   font-size:13px;
-  color:#777;
-  margin-top:10px;
+  color:#667085;
+  margin-bottom:14px;
+}
+
+.timer-box{
+  background:#FFF7ED;
+  border:1px solid #FED7AA;
+  border-radius:16px;
+  padding:13px;
+  margin:14px 0;
+}
+
+.timer-title{
+  font-size:13px;
+  font-weight:900;
+  color:#9A3412;
+  margin-bottom:6px;
 }
 
 .timer{
-  margin-top:14px;
-  font-weight:800;
-  color:#E65C00;
+  font-size:28px;
+  font-weight:950;
+  color:#EA580C;
 }
 
 .live{
-  margin-top:10px;
+  background:#ECFDF5;
+  border:1px solid #BBF7D0;
+  color:#166534;
+  border-radius:16px;
+  padding:13px;
   font-size:13px;
-  color:#1a7f4b;
+  font-weight:700;
+  margin-top:12px;
 }
 
 .pills{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-top:18px;
+  gap:9px;
+  margin:16px 0;
 }
 
 .pill{
-  background:white;
-  padding:12px;
-  border-radius:12px;
-  font-size:13px;
+  background:#fff;
+  border:1px solid #E5E7EB;
+  border-radius:14px;
+  padding:13px 8px;
   text-align:center;
-  box-shadow:0 5px 15px rgba(0,0,0,0.04);
+  font-size:13px;
+  font-weight:800;
+  box-shadow:0 6px 16px rgba(0,0,0,.04);
 }
 
-.section{
-  margin-top:20px;
+.section-title{
+  font-size:19px;
+  margin:20px 0 10px;
 }
 
-.steps{
-  background:white;
-  padding:18px;
-  border-radius:18px;
+.button-list{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.info-button{
+  background:#fff;
+  border:1px solid #E5E7EB;
+  border-radius:15px;
+  padding:14px;
+  text-align:left;
   font-size:14px;
-  line-height:1.4;
+  font-weight:800;
+  box-shadow:0 6px 16px rgba(0,0,0,.04);
 }
 
-.step{
-  margin-bottom:10px;
-}
-
-.faq{
-  margin-top:18px;
+.info-button span{
+  color:#667085;
+  display:block;
+  font-size:13px;
+  font-weight:500;
+  margin-top:4px;
+  line-height:1.35;
 }
 
 .faq-item{
-  background:white;
+  background:#fff;
+  border:1px solid #E5E7EB;
+  border-radius:15px;
+  margin-bottom:9px;
+  overflow:hidden;
+  box-shadow:0 6px 16px rgba(0,0,0,.04);
+}
+
+.faq-q{
   padding:14px;
-  border-radius:14px;
-  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-weight:850;
   font-size:14px;
-  box-shadow:0 5px 15px rgba(0,0,0,0.04);
+  cursor:pointer;
+}
+
+.plus{
+  background:#ECFDF5;
+  color:#16A34A;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:21px;
+  font-weight:950;
+  flex-shrink:0;
+}
+
+.faq-a{
+  display:none;
+  padding:0 14px 14px;
+  color:#667085;
+  font-size:13px;
+  line-height:1.45;
+  text-align:left;
 }
 
 .disclaimer{
   font-size:11px;
-  color:#999;
-  margin-top:15px;
+  color:#98A2B3;
+  line-height:1.4;
   text-align:center;
+  margin-top:14px;
 }
 </style>
 </head>
@@ -128,22 +202,25 @@ h1{
 
 <div class="wrapper">
 
-  <div class="hero">
-    <h1>Check If You <span class="highlight">Qualify</span> For Housing Assistance</h1>
-    
+  <div class="card">
+    <h1>Check Assistance Programs <span class="green">Available In Your Area</span></h1>
+
     <div class="sub">
-      Many people may qualify for rent, utility, or housing support.  
+      See if you may qualify for rent, utilities, groceries, or housing support.
       Takes about 1–2 minutes to check.
     </div>
 
-    <a href="YOUR_TRACKING_LINK_HERE" class="cta">Check My Eligibility →</a>
+    <a href="https://trksy.org/aff_c?offer_id=2300&aff_id=170653" class="cta">Check My Eligibility Now →</a>
 
-    <div class="trust">🔒 Secure & Private</div>
+    <div class="trust">🔒 Secure & private • Free to check • No obligation</div>
 
-    <div class="timer" id="timer">14:59</div>
+    <div class="timer-box">
+      <div class="timer-title">Applications are updating soon. Check before this window closes:</div>
+      <div class="timer" id="timer">14:59</div>
+    </div>
 
     <div class="live" id="live">
-      Maria from Florida just qualified for assistance
+      🔔 James from Texas just qualified for $1,200 in monthly assistance
     </div>
   </div>
 
@@ -154,26 +231,53 @@ h1{
     <div class="pill">📍 Local Programs</div>
   </div>
 
-  <div class="section steps">
-    <strong>How it works:</strong><br><br>
-    <div class="step">1. Tap "Check Eligibility"</div>
-    <div class="step">2. Enter basic info</div>
-    <div class="step">3. See available options</div>
+  <h2 class="section-title">How It Works</h2>
+
+  <div class="button-list">
+    <div class="info-button">
+      1. Tap “Check Eligibility”
+      <span>Start the quick eligibility check.</span>
+    </div>
+
+    <div class="info-button">
+      2. Enter Basic Info
+      <span>Name, address, zip code, email, phone number, and other basic details may be needed.</span>
+    </div>
+
+    <div class="info-button">
+      3. See Available Options
+      <span>Continue to view assistance options that may be available based on your information.</span>
+    </div>
   </div>
 
-  <a href="https://trksy.org/aff_c?offer_id=2300&aff_id=170653" class="cta">Start Now →</a>
+  <a href="https://trksy.org/aff_c?offer_id=2300&aff_id=170653" class="cta">Start Eligibility Check →</a>
 
-  <div class="faq">
-    <div class="faq-item">Is this free? → Yes, checking eligibility is free.</div>
-    <div class="faq-item">How long does it take? → About 1–2 minutes.</div>
-    <div class="faq-item">Who qualifies? → Depends on location & situation.</div>
-    <div class="faq-item">Is my info safe? → Basic info is used to check options.</div>
+  <h2 class="section-title">Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <div class="faq-q">Is this free to check? <span class="plus">+</span></div>
+    <div class="faq-a">Yes. Checking eligibility is free and there is no obligation.</div>
   </div>
 
-  <a href="https://trksy.org/aff_c?offer_id=2300&aff_id=170653" class="cta">Check Eligibility →</a>
+  <div class="faq-item">
+    <div class="faq-q">What information is needed? <span class="plus">+</span></div>
+    <div class="faq-a">The next page may ask for basic details like your name, address, zip code, email, phone number, and date of birth.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Will I automatically qualify? <span class="plus">+</span></div>
+    <div class="faq-a">No. Eligibility depends on your location, household situation, income, and program availability.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">What can I check for? <span class="plus">+</span></div>
+    <div class="faq-a">Programs may include rent support, utility help, grocery resources, housing assistance, or local benefit options.</div>
+  </div>
+
+  <a href="YOUR_TRACKING_LINK_HERE" class="cta">Check Eligibility →</a>
 
   <div class="disclaimer">
-    Not affiliated with any government agency. Results vary by location and eligibility.
+    Not affiliated with any government agency. Results vary by location, eligibility, and program availability.
   </div>
 
 </div>
@@ -189,17 +293,28 @@ setInterval(()=>{
 },1000);
 
 const msgs = [
-"Maria from Florida just qualified",
-"James from Texas just qualified",
-"Angela from Georgia just qualified",
-"Robert from Ohio just qualified"
+  "James from Texas just qualified for $1,200 in monthly assistance",
+  "Maria from Florida just qualified for $300 in grocery assistance",
+  "Angela from Georgia just qualified for $100 in utility bills support",
+  "Robert from Ohio just qualified for a housing program",
+  "Denise from Michigan just qualified for $1600 in rent relief options"
 ];
 
 let i = 0;
 setInterval(()=>{
-  i = (i+1)%msgs.length;
-  document.getElementById("live").textContent = msgs[i];
+  i = (i + 1) % msgs.length;
+  document.getElementById("live").textContent = "🔔 " + msgs[i];
 },4000);
+
+document.querySelectorAll(".faq-q").forEach(q=>{
+  q.addEventListener("click",()=>{
+    const answer = q.nextElementSibling;
+    const plus = q.querySelector(".plus");
+    const open = answer.style.display === "block";
+    answer.style.display = open ? "none" : "block";
+    plus.textContent = open ? "+" : "−";
+  });
+});
 </script>
 
 </body>
