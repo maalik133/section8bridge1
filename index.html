@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Check Eligibility</title>
+
+<style>
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:#F6F8FB;
+  color:#111;
+}
+
+.wrapper{
+  max-width:420px;
+  margin:auto;
+  padding:18px;
+}
+
+.hero{
+  background:white;
+  padding:26px 20px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.06);
+}
+
+h1{
+  font-size:28px;
+  margin:0 0 10px;
+  line-height:1.1;
+}
+
+.highlight{color:#22B66E;}
+
+.sub{
+  font-size:15px;
+  color:#666;
+  margin-bottom:18px;
+}
+
+.cta{
+  display:block;
+  background:#22B66E;
+  color:white;
+  text-decoration:none;
+  padding:16px;
+  border-radius:14px;
+  font-weight:800;
+  margin-top:10px;
+}
+
+.trust{
+  font-size:13px;
+  color:#777;
+  margin-top:10px;
+}
+
+.timer{
+  margin-top:14px;
+  font-weight:800;
+  color:#E65C00;
+}
+
+.live{
+  margin-top:10px;
+  font-size:13px;
+  color:#1a7f4b;
+}
+
+.pills{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:18px;
+}
+
+.pill{
+  background:white;
+  padding:12px;
+  border-radius:12px;
+  font-size:13px;
+  text-align:center;
+  box-shadow:0 5px 15px rgba(0,0,0,0.04);
+}
+
+.section{
+  margin-top:20px;
+}
+
+.steps{
+  background:white;
+  padding:18px;
+  border-radius:18px;
+  font-size:14px;
+  line-height:1.4;
+}
+
+.step{
+  margin-bottom:10px;
+}
+
+.faq{
+  margin-top:18px;
+}
+
+.faq-item{
+  background:white;
+  padding:14px;
+  border-radius:14px;
+  margin-bottom:8px;
+  font-size:14px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.04);
+}
+
+.disclaimer{
+  font-size:11px;
+  color:#999;
+  margin-top:15px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <div class="hero">
+    <h1>Check If You <span class="highlight">Qualify</span> For Housing Assistance</h1>
+    
+    <div class="sub">
+      Many people may qualify for rent, utility, or housing support.  
+      Takes about 1–2 minutes to check.
+    </div>
+
+    <a href="YOUR_TRACKING_LINK_HERE" class="cta">Check My Eligibility →</a>
+
+    <div class="trust">🔒 Secure & Private</div>
+
+    <div class="timer" id="timer">14:59</div>
+
+    <div class="live" id="live">
+      Maria from Florida just qualified for assistance
+    </div>
+  </div>
+
+  <div class="pills">
+    <div class="pill">🏠 Rent Support</div>
+    <div class="pill">⚡ Utility Help</div>
+    <div class="pill">🛒 Grocery Aid</div>
+    <div class="pill">📍 Local Programs</div>
+  </div>
+
+  <div class="section steps">
+    <strong>How it works:</strong><br><br>
+    <div class="step">1. Tap "Check Eligibility"</div>
+    <div class="step">2. Enter basic info</div>
+    <div class="step">3. See available options</div>
+  </div>
+
+  <a href="https://trksy.org/aff_c?offer_id=2300&aff_id=170653" class="cta">Start Now →</a>
+
+  <div class="faq">
+    <div class="faq-item">Is this free? → Yes, checking eligibility is free.</div>
+    <div class="faq-item">How long does it take? → About 1–2 minutes.</div>
+    <div class="faq-item">Who qualifies? → Depends on location & situation.</div>
+    <div class="faq-item">Is my info safe? → Basic info is used to check options.</div>
+  </div>
+
+  <a href="https://trksy.org/aff_c?offer_id=2300&aff_id=170653" class="cta">Check Eligibility →</a>
+
+  <div class="disclaimer">
+    Not affiliated with any government agency. Results vary by location and eligibility.
+  </div>
+
+</div>
+
+<script>
+let t = 899;
+setInterval(()=>{
+  const m = Math.floor(t / 60);
+  const s = t % 60;
+  document.getElementById("timer").textContent =
+    `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  if(t > 0) t--;
+},1000);
+
+const msgs = [
+"Maria from Florida just qualified",
+"James from Texas just qualified",
+"Angela from Georgia just qualified",
+"Robert from Ohio just qualified"
+];
+
+let i = 0;
+setInterval(()=>{
+  i = (i+1)%msgs.length;
+  document.getElementById("live").textContent = msgs[i];
+},4000);
+</script>
+
+</body>
+</html>
